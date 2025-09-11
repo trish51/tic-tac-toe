@@ -1,0 +1,285 @@
+/* Import Google Fonts - Inter for a clean look */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* Base Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(to right, #5194e0, #1155a2); /* A nice blue gradient background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ensure it takes full viewport height */
+    overflow: hidden; /* Hide scrollbars */
+    color: #333;
+}
+
+/* Common Card Styling for Select Box, Play Board, and Result Box */
+.selectbox, .playboard, .result-box {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    max-width: 400px;
+    width: 90%; /* Responsive width */
+    position: absolute; /* Position elements absolutely for easy toggling */
+    transition: all 0.3s ease-in-out;
+}
+
+/* Initially hide playboard and result box, show select box */
+/* These styles will be overridden by .show and .hide classes via JS */
+.playboard, .result-box {
+    opacity: 0;
+    pointer-events: none; /* Disable interaction when hidden */
+    transform: scale(0.9);
+}
+.selectbox {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+/* Classes for JavaScript to toggle visibility */
+.hide {
+    opacity: 0 !important; /* Forces transparency */
+    pointer-events: none !important; /* Disables clicks/interactions */
+    transform: scale(0.9) !important; /* Shrinks it a bit for animation */
+}
+
+.show {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: scale(1) !important; /* Ensures consistency with visible state */
+}
+
+
+/* Select Box Styles */
+.selectbox header {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #007bff; /* Primary blue for header */
+}
+
+.selectbox .content .title {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    color: #555;
+}
+
+.selectbox .options {
+    display: flex;
+    justify-content: center;
+    gap: 15px; /* Space between buttons */
+}
+
+.selectbox button {
+    flex: 1; /* Make buttons take equal width */
+    padding: 15px 25px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.selectbox .playerx {
+    background: #007bff; /* Blue for Player X */
+    color: #fff;
+}
+
+.selectbox .playero {
+    background: #28a745; /* Green for Player O */
+    color: #fff;
+}
+
+.selectbox button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Play Board Styles */
+.playboard {
+    max-width: 450px;
+    width: 90%;
+    padding: 25px;
+}
+
+.playboard .details {
+    margin-bottom: 25px;
+}
+
+.playboard .details .players {
+    background: #f0f8ff; /* Light blue background for turns */
+    padding: 10px;
+    border-radius: 15px;
+    display: flex;
+    position: relative;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.playboard .details .players span {
+    flex: 1;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 8px 0;
+    color: #777;
+    cursor: default;
+    z-index: 1;
+    transition: color 0.3s ease;
+}
+
+/* Active player turn styling (assumes JS adds 'active' class) */
+.playboard .details .players span.active {
+    color: #fff;
+}
+
+.playboard .details .players .Xturn.active {
+    color: #fff; /* X's turn active color */
+}
+
+.playboard .details .players .Oturn.active {
+    color: #fff; /* O's turn active color */
+}
+
+
+.playboard .details .players .slider {
+    position: absolute;
+    height: 100%;
+    width: 50%;
+    background: #007bff; /* Blue for slider */
+    border-radius: 12px;
+    left: 0;
+    top: 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Slider movement (assumes JS toggles 'move' class) */
+.playboard .details .players .slider.move {
+    left: 50%;
+    background: #28a745; /* Green when O's turn */
+}
+
+.playboard .playArea {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns, equal width */
+    gap: 10px; /* Space between cells */
+    margin-top: 20px;
+}
+
+.playboard section {
+    display: contents; /* Allows children to participate in grid directly */
+}
+
+.playboard .playArea span {
+    width: 100px; /* Fixed size for boxes */
+    height: 100px; /* Fixed size for boxes */
+    background: #f8f8f8;
+    border: 3px solid #ccc;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 4rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-sizing: border-box; /* Include padding and border in element's total width and height */
+    color: #007bff; /* Default color for X */
+}
+
+.playboard .playArea span.O {
+    color: #28a745; /* Color for O */
+}
+
+.playboard .playArea span:hover:not(.X):not(.O) {
+    background: #e9e9e9;
+    transform: scale(1.02);
+}
+
+/* Result Box Styles */
+.result-box {
+    max-width: 350px;
+    width: 90%;
+    padding: 30px 20px;
+}
+
+.result-box .won-text {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.result-box .btn {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.result-box .btn button {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.result-box .btn button:first-child { /* Replay button */
+    background: #007bff;
+    color: #fff;
+}
+
+.result-box .btn button:last-child { /* Go Home button */
+    background: #6c757d; /* Grey for Go Home */
+    color: #fff;
+}
+
+.result-box .btn button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 500px) {
+    .selectbox, .playboard, .result-box {
+        padding: 20px;
+    }
+
+    .selectbox header {
+        font-size: 2rem;
+    }
+
+    .selectbox .content .title {
+        font-size: 1rem;
+    }
+
+    .selectbox button {
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+
+    .playboard .playArea span {
+        width: 80px; /* Smaller boxes for smaller screens */
+        height: 80px;
+        font-size: 3rem;
+    }
+
+    .result-box .won-text {
+        font-size: 1.5rem;
+    }
+
+    .result-box .btn button {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+    }
+}
